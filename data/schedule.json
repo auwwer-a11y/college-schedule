@@ -1,0 +1,31 @@
+{
+  "check": {
+    "checked_at": "2026-12-28T03:22:34+05:00",
+    "errors": [],
+    "last_successful_check_at": "2026-12-28T03:22:34+05:00",
+    "status": "ok"
+  },
+  "days": {
+    "2026-12-25": {
+      "bells_version": "a71633371e1746bf847375c1186d19df36f9763a48b48cf32a9c1981a05c99e5",
+      "date": "2026-12-25",
+      "lessons": [],
+      "notice": "экзаменационная сессия",
+      "pdf_sha256": "b10dd40e80fb8f900867a0027c8d7b59db0d6758ca813ba6182e858b43375b1f",
+      "source_url": "https://kistis.susu.ru/images/news/2026/12/25_12_26.pdf",
+      "status": "notice",
+      "updated_at": "2026-12-28T03:18:43+05:00"
+    }
+  },
+  "group": "460",
+  "holidays": [
+    {
+      "end": "2027-01-10",
+      "source_url": "https://kistis.susu.ru/index.php/students/raspisanie",
+      "start": "2026-12-28"
+    }
+  ],
+  "schema_version": 1,
+  "site_url": "https://kistis.susu.ru/index.php/students/raspisanie",
+  "timezone": "Asia/Yekaterinburg"
+}
