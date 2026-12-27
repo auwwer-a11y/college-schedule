@@ -1,0 +1,57 @@
+name: Обновить расписание группы 460
+
+on:
+  schedule:
+    # Челябинск UTC+5: 07:00, 15:00, 18:00, 21:00, 23:00.
+    - cron: '0 2,10,13,16,18 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: college-schedule-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - name: Проверить сайт колледжа и обновить JSON
+        id: fetch
+        shell: bash
+        run: |
+          status=0
+          python -m src.main || status=$?
+          if [[ "$status" != 0 && "$status" != 2 ]]; then
+            exit "$status"
+          fi
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+      - name: Проверить JSON перед публикацией
+        run: python -m src.main --validate-only
+      - name: Опубликовать изменения
+        shell: bash
+        run: |
+          if git diff --quiet -- data/schedule.json; then
+            echo "Изменений расписания нет."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/schedule.json
+          git commit -m "Обновить расписание группы 460"
+          git push
+      - name: Показать ошибку источника в GitHub Actions
+        if: steps.fetch.outputs.status == '2'
+        run: |
+          echo "::error::Часть источников недоступна или не прошла проверку. Последние корректные занятия и результат проверки опубликованы."
+          exit 1
