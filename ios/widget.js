@@ -1,5 +1,5 @@
 // Scriptable. Параметр виджета: raw URL файла data/schedule.json.
-const DEFAULT_FEED_URL = "";
+const DEFAULT_FEED_URL = "https://raw.githubusercontent.com/auwwer-a11y/college-schedule/main/data/schedule.json";
 const COLLEGE_URL = "https://kistis.susu.ru/index.php/students/raspisanie";
 const OFFSET = 5 * 60 * 60 * 1000;
 const DAY = 24 * 60 * 60 * 1000;
